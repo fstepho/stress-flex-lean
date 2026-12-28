@@ -7,7 +7,7 @@ authors:
     orcid: "https://orcid.org/0009-0006-6271-2275"
 license: Apache-2.0
 preferred-citation:
-  type: unpublished
+  type: generic
   title: "Counterexamples to the strong stress-flex conjecture"
   authors:
     - given-names: Fabien
@@ -15,4 +15,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0006-6271-2275"
   year: 2026
   month: 12
-  notes: "Manuscript dated 28 December 2026"
+  url: "https://hexagonmath.org/abs/2612.10496v1"
+  notes: "Hexagon preprint hexagon:2612.10496v1"

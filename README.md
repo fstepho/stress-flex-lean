@@ -1,6 +1,6 @@
 # Counterexamples to the strong stress-flex conjecture
 
-Lean 4 proofs accompanying Fabien Stepho's paper. A stress with cone weights $a_i$
+Lean 4 proofs accompanying [Fabien Stepho's paper](https://hexagonmath.org/abs/2612.10496v1). A stress with cone weights $a_i$
 and a flex with velocities $v_i$, the cone point held fixed, are orthogonal when their [defect](StressFlex/Basic.lean)
 $\sum_i a_i v_i$ vanishes. The §2 examples have defect $(-2,-2,0,\ldots,0)$.
 
