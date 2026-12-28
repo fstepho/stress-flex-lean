@@ -4,6 +4,10 @@ Lean 4 proofs accompanying [Fabien Stepho's paper](https://hexagonmath.org/abs/2
 and a flex with velocities $v_i$, the cone point held fixed, are orthogonal when their [defect](StressFlex/Basic.lean)
 $\sum_i a_i v_i$ vanishes. The §2 examples have defect $(-2,-2,0,\ldots,0)$.
 
+**Start with [Challenge.lean](Challenge.lean).** On one page and from Mathlib alone, it states
+Theorems 1.1(b), 1.3 and 1.4(a) in the notation of equations (1) and (2) of the paper.
+[Solution.lean](Solution.lean) proves them from the library below, which places the cone point at 0.
+
 | Paper statement | Lean theorem in `StressFlex` | File |
 | --- | --- | --- |
 | Thm 1.1(b) · Interior counterexamples with $d+4$ vertices for $d\ge4$, including the exact graph and the cone point in §2 | `Family.interior_counterexample`, `Family.centre_counterexample` | [StressFlex.lean](StressFlex.lean) |
@@ -38,13 +42,26 @@ lake --wfail build &&
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The build completed without warnings (6,759 jobs). [The audit](Audit.lean)
-checks 17 named theorems and replays all project declarations in Lean's kernel.
+The build completed without warnings (18,479 jobs). [The audit](Audit.lean)
+checks 17 named theorems and replays all declarations of the library in Lean's kernel.
 It does not compare the statements with the paper.
 
 ```text
 Replayed 343 declarations in 14 modules. Axioms: [Quot.sound, Classical.choice, propext]
 ```
+
+Comparator checks that `Solution` proves exactly the statements of `Challenge`, with the
+[same three axioms](comparator.json). On Linux with Bubblewrap, run
+
+```sh
+lake comparator
+```
+
+## Earlier work
+
+The conjecture is Conjecture 5.2 of [Connelly, Gortler, Theran and Winter](https://arxiv.org/abs/2404.15590),
+restated for surfaces as Conjecture 6.1 of [Pachyli, Prosanov and Winter](https://arxiv.org/abs/2607.14878).
+A search by AI agents on 28 December 2026 found no earlier counterexample or formalization.
 
 ## AI use
 
